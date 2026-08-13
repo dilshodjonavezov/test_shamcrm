@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест · shamCRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F5F2FB;
+    --card: #FFFFFF;
+    --ink: #1E1B33;
+    --ink-soft: #6B6580;
+    --indigo: #3B2FA6;
+    --indigo-deep: #2A2178;
+    --green: #12B981;
+    --red: #DC5B4B;
+    --line: #E4DEF4;
+    --amber: #E8A33D;
+    --radius: 18px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1100px 500px at 85% -10%, #E9E2FA 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, #DFF6EC 0%, transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:40px 16px 80px;
+  }
+  .app{ width:100%; max-width:720px; }
+
+  .brand{
+    display:flex; align-items:center; gap:12px; margin-bottom:28px;
+  }
+  .brand-mark{
+    width:38px;height:38px;flex:none;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .brand-mark svg{width:100%;height:100%;}
+  .brand-text h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:19px; font-weight:700; margin:0; color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  .brand-text p{
+    margin:2px 0 0; font-size:12.5px; color:var(--green); font-weight:600;
+  }
+
+  /* ---------- START SCREEN ---------- */
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    box-shadow: 0 1px 2px rgba(30,27,51,0.04), 0 12px 32px -18px rgba(42,33,120,0.25);
+    padding:36px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--indigo); font-weight:600; margin:0 0 10px;
+  }
+  .start-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:28px; font-weight:700; line-height:1.2; margin:0 0 12px;
+    letter-spacing:-0.01em;
+  }
+  .start-desc{
+    color:var(--ink-soft); font-size:15px; line-height:1.6; margin:0 0 28px;
+    max-width:52ch;
+  }
+  .scope-list{
+    display:grid; grid-template-columns: repeat(2,1fr); gap:10px;
+    margin:0 0 28px; padding:0; list-style:none;
+  }
+  .scope-list li{
+    background:#F8F6FD; border:1px solid var(--line); border-radius:12px;
+    padding:12px 14px; font-size:13.5px; color:var(--ink);
+    display:flex; align-items:center; gap:9px;
+  }
+  .scope-list .dot{width:7px;height:7px;border-radius:50%;background:var(--indigo);flex:none;}
+  .meta-row{
+    display:flex; gap:22px; margin-bottom:30px; flex-wrap:wrap;
+  }
+  .meta-item .num{
+    font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:22px; color:var(--indigo-deep);
+  }
+  .meta-item .lbl{ font-size:12px; color:var(--ink-soft); margin-top:2px; }
+
+  button{ font-family:inherit; cursor:pointer; border:none; }
+  .btn-primary{
+    background:var(--indigo); color:#fff; font-weight:600; font-size:15px;
+    padding:14px 26px; border-radius:12px;
+    transition: transform .15s ease, background .15s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary:hover{ background:var(--indigo-deep); transform:translateY(-1px); }
+  .btn-primary:active{ transform:translateY(0); }
+  .btn-primary:focus-visible{ outline:3px solid #C9BFF2; outline-offset:2px; }
+
+  .btn-ghost{
+    background:transparent; color:var(--indigo); font-weight:600; font-size:14.5px;
+    padding:12px 18px; border-radius:12px; border:1.5px solid var(--line);
+  }
+  .btn-ghost:hover{ border-color:var(--indigo); }
+  .btn-ghost:focus-visible{ outline:3px solid #C9BFF2; outline-offset:2px; }
+
+  /* ---------- QUIZ SCREEN ---------- */
+  .progress-wrap{ margin-bottom:22px; }
+  .progress-top{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:9px;
+  }
+  .progress-count{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:600; color:var(--indigo-deep);
+  }
+  .progress-section{
+    font-size:12.5px; color:var(--ink-soft);
+  }
+  .progress-track{
+    height:6px; background:var(--line); border-radius:99px; overflow:hidden;
+  }
+  .progress-fill{
+    height:100%; background:linear-gradient(90deg, var(--indigo), var(--green));
+    border-radius:99px; transition: width .3s ease;
+  }
+
+  .q-text{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:19px; font-weight:600; line-height:1.45; margin:0 0 26px;
+    letter-spacing:-0.005em;
+  }
+  .options{ display:flex; flex-direction:column; gap:10px; margin-bottom:30px; }
+  .option{
+    display:flex; align-items:flex-start; gap:13px;
+    padding:14px 16px; border-radius:13px; border:1.5px solid var(--line);
+    background:#FBFAFE; text-align:left; font-size:14.5px; color:var(--ink);
+    line-height:1.5;
+    transition: border-color .12s ease, background .12s ease;
+  }
+  .option:hover{ border-color:#B9ADE6; background:#F5F1FD; }
+  .option:focus-visible{ outline:3px solid #C9BFF2; outline-offset:1px; }
+  .option.selected{ border-color:var(--indigo); background:#EFEAFC; }
+  .option .badge{
+    flex:none; width:26px; height:26px; border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:12.5px;
+    background:#fff; border:1.5px solid var(--line); color:var(--ink-soft);
+  }
+  .option.selected .badge{ background:var(--indigo); border-color:var(--indigo); color:#fff; }
+
+  .nav-row{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .nav-right{ display:flex; gap:10px; }
+  .btn-primary:disabled{ background:#C9C2E8; cursor:not-allowed; }
+  .btn-primary:disabled:hover{ transform:none; }
+
+  /* ---------- RESULTS SCREEN ---------- */
+  .result-head{ display:flex; gap:26px; align-items:center; margin-bottom:8px; flex-wrap:wrap; }
+  .ring-wrap{ position:relative; width:128px; height:128px; flex:none; }
+  .ring-wrap svg{ width:100%; height:100%; transform:rotate(-90deg); }
+  .ring-track{ fill:none; stroke:var(--line); stroke-width:10; }
+  .ring-fill{ fill:none; stroke:var(--indigo); stroke-width:10; stroke-linecap:round; transition: stroke-dasharray .8s ease; }
+  .ring-label{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .ring-label .pct{ font-family:'Space Grotesk', sans-serif; font-size:28px; font-weight:700; }
+  .ring-label .of{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-soft); }
+
+  .result-title{ font-family:'Space Grotesk', sans-serif; font-size:23px; font-weight:700; margin:0 0 6px; }
+  .result-sub{ color:var(--ink-soft); font-size:14px; margin:0; }
+
+  .kpi-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:28px 0; }
+  .kpi{
+    border:1px solid var(--line); border-radius:13px; padding:14px 16px; background:#FBFAFE;
+  }
+  .kpi .n{ font-family:'IBM Plex Mono', monospace; font-size:22px; font-weight:600; }
+  .kpi .l{ font-size:12px; color:var(--ink-soft); margin-top:3px; }
+  .kpi.ok .n{ color:var(--green); }
+  .kpi.bad .n{ color:var(--red); }
+
+  .section-bars{ margin:26px 0 30px; }
+  .section-bars h3{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--ink-soft); font-weight:600; margin:0 0 12px;
+  }
+  .sbar-row{ margin-bottom:12px; }
+  .sbar-top{ display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px; }
+  .sbar-top .name{ color:var(--ink); }
+  .sbar-top .frac{ font-family:'IBM Plex Mono', monospace; color:var(--ink-soft); }
+  .sbar-track{ height:8px; border-radius:99px; background:var(--line); overflow:hidden; }
+  .sbar-fill{ height:100%; border-radius:99px; background:var(--indigo); }
+
+  .review{ margin-top:8px; }
+  .review h3{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--ink-soft); font-weight:600; margin:0 0 14px;
+  }
+  .review-empty{
+    border:1.5px dashed var(--line); border-radius:13px; padding:20px; text-align:center;
+    color:var(--green); font-size:14.5px; font-weight:600; background:#F1FBF6;
+  }
+  .rev-item{
+    border:1px solid var(--line); border-radius:13px; padding:16px 18px; margin-bottom:12px; background:#FDFCFE;
+  }
+  .rev-q{ font-size:14.5px; font-weight:600; margin:0 0 10px; line-height:1.5; }
+  .rev-line{ font-size:13.5px; line-height:1.6; display:flex; gap:8px; }
+  .rev-line .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:600; flex:none;
+    padding:1px 7px; border-radius:6px; margin-top:2px;
+  }
+  .tag.wrong{ background:#FBE7E3; color:var(--red); }
+  .tag.right{ background:#DEF7EA; color:#0B8F5C; }
+
+  footer{ text-align:center; margin-top:26px; font-size:12px; color:var(--ink-soft); }
+
+  @media (max-width:520px){
+    body{ padding:24px 12px 60px; }
+    .card{ padding:24px 20px; }
+    .start-title{ font-size:23px; }
+    .scope-list{ grid-template-columns:1fr; }
+    .kpi-row{ grid-template-columns:1fr 1fr; }
+    .result-head{ gap:16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; }
+  }
+
+  .hidden{ display:none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="brand">
+    <div class="brand-mark">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 8c2 4-3 6-1 10s7 1 8 5-4 5-2 9 8 2 9-2" stroke="#3B2FA6" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1>Тест · shamCRM</h1>
+      <p>Обучение сотрудников</p>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div class="card" id="screen-start">
+    <p class="eyebrow">Проверка знаний · стр. 5–120</p>
+    <h2 class="start-title">Готовы проверить, что усвоилось из инструкции?</h2>
+    <p class="start-desc">65 вопросов по разделам «Настройки», «Дашборд», «CRM» и «Задачи». В конце — разбор ошибок по темам, как в дашборде самой системы.</p>
+
+    <ul class="scope-list">
+      <li><span class="dot"></span>Настройки и справочники</li>
+      <li><span class="dot"></span>Автоответчик и рассылки</li>
+      <li><span class="dot"></span>Дашборд и аналитика</li>
+      <li><span class="dot"></span>CRM: клиенты, сделки, задачи</li>
+    </ul>
+
+    <div class="meta-row">
+      <div class="meta-item"><div class="num">65</div><div class="lbl">вопросов</div></div>
+      <div class="meta-item"><div class="num">~20</div><div class="lbl">минут</div></div>
+      <div class="meta-item"><div class="num">4</div><div class="lbl">варианта на вопрос</div></div>
+    </div>
+
+    <button class="btn-primary" id="btn-start">Начать тест →</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="card hidden" id="screen-quiz">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="progress-count" id="progress-count">Вопрос 1 / 65</span>
+        <span class="progress-section" id="progress-section">Настройки</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:1.5%"></div></div>
+    </div>
+
+    <h2 class="q-text" id="q-text"></h2>
+    <div class="options" id="q-options"></div>
+
+    <div class="nav-row">
+      <button class="btn-ghost" id="btn-prev">← Назад</button>
+      <div class="nav-right">
+        <button class="btn-primary" id="btn-next" disabled>Далее →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div class="card hidden" id="screen-result">
+    <div class="result-head">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 128 128">
+          <circle class="ring-track" cx="64" cy="64" r="54"></circle>
+          <circle class="ring-fill" id="ring-fill" cx="64" cy="64" r="54" stroke-dasharray="0 339"></circle>
+        </svg>
+        <div class="ring-label">
+          <div class="pct" id="result-pct">0%</div>
+          <div class="of" id="result-of">0/65</div>
+        </div>
+      </div>
+      <div>
+        <h2 class="result-title" id="result-title">Результат теста</h2>
+        <p class="result-sub" id="result-sub"></p>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi ok"><div class="n" id="kpi-correct">0</div><div class="l">верно</div></div>
+      <div class="kpi bad"><div class="n" id="kpi-wrong">0</div><div class="l">неверно</div></div>
+      <div class="kpi"><div class="n" id="kpi-total">65</div><div class="l">всего вопросов</div></div>
+    </div>
+
+    <div class="section-bars">
+      <h3>По разделам</h3>
+      <div id="section-bars-body"></div>
+    </div>
+
+    <div class="review">
+      <h3>Разбор ошибок</h3>
+      <div id="review-body"></div>
+    </div>
+
+    <div class="nav-row" style="margin-top:26px;">
+      <button class="btn-ghost" id="btn-retake">↺ Пройти заново</button>
+    </div>
+  </div>
+
+  <footer>shamCRM · материал по инструкции, стр. 5–120</footer>
+</div>
+
+<script>
+const LETTERS = ['a','b','c','d'];
+
+const QUESTIONS = [
+// ===== Раздел: Настройки (стр. 5-29) =====
+{s:"Настройки", q:"Сколько языков поддерживает интерфейс shamCRM?", o:["Два — русский и узбекский","Три — русский, узбекский, английский","Четыре, включая таджикский","Только русский"], c:1},
+{s:"Настройки", q:"Какая кнопка используется, чтобы начать добавление нового пользователя во вкладке «Пользователи»?", o:["«Создать»","«Новый»","«Добавить»","«Плюс»"], c:2},
+{s:"Настройки", q:"Для чего используется электронный адрес, указанный в карточке пользователя?", o:["Только для рассылки новостей компании","Для сброса пароля и авторизации в мобильном приложении (в т.ч. по Q-коду)","Для интеграции с Instagram","Для формирования внутреннего номера телефона"], c:1},
+{s:"Настройки", q:"Какую роль стоит указать сотруднику, который работает с клиентами?", o:["Администратор","Оператор","Менеджер","Наблюдатель"], c:2},
+{s:"Настройки", q:"Что происходит с деактивированным пользователем?", o:["Он удаляется из системы навсегда","Он не может войти в систему до повторной активации","Он теряет доступ только к CRM, но не к мобильному приложению","Ничего, деактивация влияет только на отчёты"], c:1},
+{s:"Настройки", q:"Что нужно сделать пользователям после того, как им изменили роль или доступ?", o:["Ничего, изменения применяются мгновенно","Перелогиниться в систему","Написать администратору","Подождать 24 часа"], c:1},
+{s:"Настройки", q:"Что отображается во вкладке «Организации»?", o:["Список задач по отделам","Список организаций и количество пользователей в каждой","Финансовые показатели компании","Список воронок продаж"], c:1},
+{s:"Настройки", q:"Что требуется для интеграции Instagram с shamCRM?", o:["Личный (не бизнес) аккаунт","Профессиональный (бизнес) аккаунт","Только номер телефона","Подключённый Telegram-бот"], c:1},
+{s:"Настройки", q:"Какая интеграция позволяет автоматически импортировать лидов из рекламы Meta (Facebook/Instagram)?", o:["WhatsApp Green API","Интеграция Google Sheets","Telegram Green API","Аккаунт Эл. почты"], c:1},
+{s:"Настройки", q:"Что требуется для подключения телефонии в shamCRM?", o:["Обычная сим-карта","Облачные номера (обычные сим-карты подключить нельзя)","Только IP-адрес офиса","Доступ к Google Sheets"], c:1},
+{s:"Настройки", q:"Какой рекомендуемый размер логотипа магазина?", o:["100×100 px","200×200 px","512×512 px","48×48 px"], c:1},
+{s:"Настройки", q:"Для чего предназначена вкладка «Метки» в разделе «Интернет-магазин»?", o:["Для настройки способов доставки","Для управления метками карточек товаров (например, «Новинка», «Хит продаж»)","Для добавления слайдера на главную страницу","Для настройки оплаты заказов"], c:1},
+{s:"Настройки", q:"Что отображает «Слайдер» в интернет-магазине?", o:["Список отзывов клиентов","Баннеры, отображаемые в телеграм-магазине","Список сотрудников отдела продаж","График продаж"], c:1},
+{s:"Настройки", q:"Какой из перечисленных справочников НЕ входит во вкладку «Справочник»?", o:["Регионы","Источники","Токен API","Черный список"], c:2},
+{s:"Настройки", q:"Для чего используется справочник «Источники»?", o:["Для указания региона клиента","Для указания, откуда пришёл клиент (например, Instagram, реклама, сарафанное радио)","Для настройки способов оплаты","Для создания статусов задач"], c:1},
+{s:"Настройки", q:"С чем связывается «Тематика событий» при создании?", o:["С отделом компании","С конкретной воронкой продаж","С валютой магазина","С Токеном API"], c:1},
+{s:"Настройки", q:"Что дополнительно указывается при создании статуса задачи?", o:["Только цвет статуса","Проект, тип статуса и кто может перемещать задачи на этот статус","Только название статуса","Ничего, статусы задач создаются автоматически"], c:1},
+{s:"Настройки", q:"Что происходит при включении функции «Спрашивать причину отказа» в воронке продаж?", o:["Появляется возможность указать причину отказа при переводе в статус «Неуспешная», и создаётся справочник «Причина отказа»","Все сделки автоматически удаляются","Отключается доступ к воронке для менеджеров","Меняется валюта сделки"], c:0},
+{s:"Настройки", q:"Для чего предназначен справочник «Шаблоны»?", o:["Для хранения быстрых ответов на частые вопросы клиентов","Для создания новых пользователей","Для настройки телефонии","Для создания отделов"], c:0},
+{s:"Настройки", q:"К какому разделу системы относится справочник «Сценарий»?", o:["К разделу «Задачи»","К разделу «Звонки»","К разделу «Интернет-магазин»","К разделу «Профиль»"], c:1},
+{s:"Настройки", q:"Какова цель справочника «Черный список»?", o:["Скрыть некорректные сделки","Исключить определённые номера (лидов) из отображения в CRM","Заблокировать доступ пользователя к системе","Отметить товары с браком"], c:1},
+{s:"Настройки", q:"Сколько разделов находится во вкладке «Общее»?", o:["Два: Дополнительно и Токен API","Три: Дополнительно, Токен API, Локализация","Четыре, включая Автоответчик","Один — только Локализация"], c:1},
+{s:"Настройки", q:"Что делает функция «Управление видимостью статуса лида» (блок «Клиенты»)?", o:["Позволяет скрывать сделки от менеджеров","Позволяет настроить, кто может видеть определённый статус лида","Автоматически удаляет неактивных лидов","Меняет ответственного менеджера"], c:1},
+{s:"Настройки", q:"Что даёт включение управления отделами (блок «Отделы»)?", o:["Появляется вкладка «Структура организации» для создания и управления отделами и их иерархией","Автоматически создаются роли для всех сотрудников","Отключается доступ к задачам для руководителей","Удаляются все текущие пользователи"], c:0},
+{s:"Настройки", q:"Какой доступ получает руководитель отдела после настройки структуры организации?", o:["Доступ только к своим личным задачам","Доступ ко всем задачам, связанным с его подчинёнными","Доступ к настройкам всей CRM-системы","Доступ только к разделу «Дашборд»"], c:1},
+{s:"Настройки", q:"Что не рекомендуется делать с Токеном API?", o:["Использовать его для интеграции с другими сервисами","Передавать его посторонним лицам","Хранить его в разделе «Настройки»","Обновлять его при необходимости"], c:1},
+{s:"Настройки", q:"Какой тип блока автоответчика реагирует на ключевые слова в сообщении клиента?", o:["Вопрос","Текст","Триггер","Комментарий"], c:2},
+{s:"Настройки", q:"Какой тип блока автоответчика используется для простого приветствия до ответа менеджера?", o:["Текст","Вопрос","Триггер","Комментарий"], c:0},
+{s:"Настройки", q:"Что можно настроить у автоответчика в блоке «Какие данные запрашивать»?", o:["Только имя клиента","Например, запрос номера телефона и эл. адреса","Только пароль клиента","Только регион клиента"], c:1},
+{s:"Настройки", q:"Как можно настроить тексты автоответчика по каналам?", o:["Один текст для всех каналов сразу без возможности изменения","Отдельно по каналам или отдельно по каждому аккаунту","Только вручную для каждого сообщения отдельно","Автоответчик нельзя настраивать по каналам"], c:1},
+
+// ===== Раздел: Автоответчик/Автораспределение/Формы, Дашборд, CRM, Задачи (стр. 30-120) =====
+{s:"Автоответчик и формы", q:"Сколько раз можно ответить клиенту в Direct на комментарий к посту в Instagram?", o:["Неограниченное количество раз","Один раз (ограничение со стороны Meta)","Два раза в сутки","Ответ в Direct вообще невозможен"], c:1},
+{s:"Автоответчик и формы", q:"Что делает вкладка «Автораспределение»?", o:["Автоматически удаляет неактивных клиентов","Автоматически распределяет новых клиентов между менеджерами по заданным правилам","Автоматически создаёт отчёты по продажам","Автоматически меняет статусы сделок"], c:1},
+{s:"Автоответчик и формы", q:"Какого типа правила распределения НЕТ во вкладке «Автораспределение»?", o:["По источникам","По воронкам","По дням недели","По сумме сделки"], c:3},
+{s:"Автоответчик и формы", q:"Для чего предназначена вкладка «Формы»?", o:["Для создания форм, через которые клиенты отправляют данные, попадающие в CRM","Для формирования финансовой отчётности","Для настройки ролей пользователей","Для создания статусов задач"], c:0},
+{s:"Автоответчик и формы", q:"Что происходит, если в форме включена функция «Нужна капча»?", o:["Форму видят только администраторы","Клиент перед отправкой формы должен пройти проверку CAPTCHA","Форма автоматически переводится на другой язык","Форма отправляется только в рабочее время"], c:1},
+{s:"Дашборд", q:"Раздел «Дашборд» состоит из двух вариантов визуализации. Какие?", o:["Задачи и Звонки","Аналитика и отчёты, Учёт торговли","Клиенты и Сделки","Реклама и Рассылки"], c:1},
+{s:"Дашборд", q:"Что показывает график «Конверсия клиентов» на Дашборде?", o:["Сумму всех сделок за месяц","Процент лидов из обращений, ставших клиентами","Количество просроченных задач","Число подключённых аккаунтов"], c:1},
+{s:"Дашборд", q:"Какой тип графика используется для показателя «KPI выполнения задач»?", o:["Линейный","Круговая диаграмма","Спидометр","Столбчатый"], c:1},
+{s:"Дашборд", q:"Что показывает график «Анализ обработки сообщений» и каким типом графика он отображается?", o:["Скорость и качество обработки сообщений, тип — спидометр","Сумму сделок, тип — линейный","Количество звонков, тип — круговая диаграмма","Конверсию лидов, тип — столбчатый"], c:0},
+{s:"Дашборд", q:"Какие два показателя входят в график «Сумма сделок по месяцам»?", o:["Входящие и исходящие звонки","Общая сумма сделок и сумма успешно закрытых сделок","Число новых клиентов и число потерянных клиентов","Расходы и прибыль"], c:1},
+{s:"Дашборд", q:"Что показывает раздел «Эффективность рекламы (ROI)»?", o:["Только количество лайков под рекламными постами","Всего лидов, всего клиентов, CPL и ROI","Список сотрудников отдела маркетинга","Только бюджет рекламной кампании"], c:1},
+{s:"Дашборд", q:"Как в системе shamCRM рассчитывается рентабельность продаж?", o:["Выручка / Прибыль × 100%","Прибыль / Выручка × 100%","Прибыль − Затраты","Выручка − Затраты"], c:1},
+{s:"Дашборд", q:"Какая кнопка на графиках Дашборда позволяет настроить, кто может видеть график (свои данные или общие)?", o:["Кнопка обновления","Кнопка полноэкранного режима","Кнопка настроек (шестерёнка)","Кнопка экспорта в Excel"], c:2},
+{s:"CRM", q:"Какие подразделы входят в модуль «CRM»?", o:["Клиенты, Сделки, Реклама, Заказы, События, Календарь, Рассылки","Только Клиенты и Сделки","Настройки, Дашборд, Задачи","Склад, Производство, Кол-центр"], c:0},
+{s:"CRM", q:"Сколько стандартных статусов клиентов предусмотрено в системе по умолчанию?", o:["Два","Три","Четыре: Неизвестный, В работе, Клиент, Холодное обращение","Пять"], c:2},
+{s:"CRM", q:"Какие поля обязательны при добавлении нового клиента?", o:["Только номер телефона","Наименование клиента (лида) и номер телефона","Источник и регион","Менеджер и статус"], c:1},
+{s:"CRM", q:"Что происходит с лидом при перемещении из одной воронки в другую?", o:["Лид удаляется и создаётся заново","Лид не удаляется, но чат из первой воронки недоступен во второй (у каждой воронки своя интеграция с каналами)","Все данные лида очищаются","Лид автоматически дублируется в обеих воронках"], c:1},
+{s:"CRM", q:"Сколько стандартных статусов сделок предусмотрено в системе?", o:["Три","Четыре: Новый, В работе, Успешный, Не успешный","Пять","Статусов по умолчанию нет, все создаются вручную"], c:1},
+{s:"CRM", q:"Что нужно указать при создании дополнительного статуса сделки?", o:["Только цвет","Тип статуса (Успешный/Не успешный) и сколько дней сделка может в нём находиться","Только название","Ничего, кроме порядкового номера"], c:1},
+{s:"CRM", q:"Какие данные обязательно указываются при создании сделки?", o:["Только сумма сделки","Название сделки, Клиент, Ответственный менеджер, Статус (и другие поля формы)","Только статус сделки","Только дата завершения"], c:1},
+{s:"CRM", q:"Что позволяет сделать кнопка «Скопировать ссылку» в карточке сделки?", o:["Удалить сделку","Скопировать ссылку на сделку для быстрого доступа и обмена","Перевести сделку в другую воронку","Отправить сделку клиенту по SMS"], c:1},
+{s:"CRM", q:"Что можно экспортировать из раздела «Реклама»?", o:["Только PDF","Excel и CSV","Только скриншоты","Экспорт недоступен"], c:1},
+{s:"CRM", q:"Что отображается в разделе «События» (в модуле CRM)?", o:["Только звонки","Планирование действий: тематика, клиент, исполнитель, напоминания","Только финансовые операции","Только статусы сделок"], c:1},
+{s:"CRM", q:"Каким цветом в разделе «Календарь» отмечаются Задачи, а каким — События?", o:["Задачи — жёлтым, События — синим","Задачи — синим, События — жёлтым","Задачи — красным, События — зелёным","Оба одним цветом — серым"], c:1},
+{s:"CRM", q:"Сколько вкладок включает раздел «Рассылка»?", o:["Три","Четыре","Шесть: SMS, Telegram, WhatsApp GreenAPI, Telegram bot, Email, Шаблоны и День рождения","Одна универсальная вкладка"], c:2},
+{s:"CRM", q:"При каком условии будет работать SMS-рассылка?", o:["Всегда, без дополнительных условий","Только при подключённой интеграции с SMS-провайдером","Только по выходным","Только для клиентов из одного региона"], c:1},
+{s:"CRM", q:"Кому будет доставлена Telegram-рассылка через бота?", o:["Всем пользователям Telegram без исключения","Только тем, кто ранее нажал «Старт» (/start) у бота","Только администраторам системы","Только тем, кто указал email"], c:1},
+{s:"CRM", q:"Чем Telegram Mini App отличается от обычного Telegram-бота при рассылке?", o:["Ничем не отличается","Mini App может отправлять карточки товаров, а не только текст","Обычный бот быстрее отправляет сообщения","Mini App работает только по SMS"], c:1},
+{s:"CRM", q:"Для чего используются параметры вида %name%, %date%, %time% в шаблонах рассылок?", o:["Это просто пример текста, они ничего не заменяют","Это плейсхолдеры, которые автоматически заменяются на конкретные значения при отправке","Это коды ошибок системы","Это внутренние ID клиентов"], c:1},
+{s:"CRM", q:"Кто несёт ответственность за соблюдение правил рассылок (Meta, Telegram, SMS-провайдеров) согласно инструкции?", o:["Разработчики shamCRM","Владелец аккаунта","Служба поддержки Meta","Никто, ответственность не предусмотрена"], c:1},
+{s:"Задачи", q:"Сколько подразделов включает модуль «Задачи» (согласно изученному материалу)?", o:["Один","Два: Все задачи, Проекты","Четыре","Пять"], c:1},
+{s:"Задачи", q:"Какая информация отображается на карточке задачи в Канбан-виде?", o:["Только название задачи","Название задачи, Проект, Дедлайн, Исполнители","Только статус и цвет","Только дата создания"], c:1},
+{s:"Задачи", q:"Что происходит при нажатии кнопки «Готов» в карточке задачи?", o:["Задача удаляется","Задача переводится в статус «Проверки»","Задача копируется","Открывается чат задачи"], c:1},
+{s:"Задачи", q:"Что можно отправлять во встроенном чате задачи (между автором и исполнителем)?", o:["Только текст","Текст, голосовые сообщения, фото, видео, файлы, стикеры и геолокацию","Только файлы","Чат в задачах отсутствует"], c:1},
+{s:"Задачи", q:"Что фиксируется, если задача выполнена не вовремя?", o:["Ничего не фиксируется","Факт просрочки и количество дней отставания","Задача автоматически удаляется","Исполнитель автоматически меняется"], c:1},
+];
+
+const state = { current:0, answers:new Array(QUESTIONS.length).fill(null) };
+
+const screenStart = document.getElementById('screen-start');
+const screenQuiz = document.getElementById('screen-quiz');
+const screenResult = document.getElementById('screen-result');
+
+document.getElementById('btn-start').addEventListener('click', ()=>{
+  screenStart.classList.add('hidden');
+  screenQuiz.classList.remove('hidden');
+  renderQuestion();
+});
+
+document.getElementById('btn-prev').addEventListener('click', ()=>{
+  if(state.current>0){ state.current--; renderQuestion(); }
+});
+
+document.getElementById('btn-next').addEventListener('click', ()=>{
+  if(state.current < QUESTIONS.length-1){
+    state.current++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+});
+
+document.getElementById('btn-retake').addEventListener('click', ()=>{
+  state.current = 0;
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  screenResult.classList.add('hidden');
+  screenQuiz.classList.remove('hidden');
+  renderQuestion();
+});
+
+function renderQuestion(){
+  const idx = state.current;
+  const item = QUESTIONS[idx];
+  document.getElementById('progress-count').textContent = `Вопрос ${idx+1} / ${QUESTIONS.length}`;
+  document.getElementById('progress-section').textContent = item.s;
+  document.getElementById('progress-fill').style.width = ((idx+1)/QUESTIONS.length*100)+'%';
+  document.getElementById('q-text').textContent = item.q;
+
+  const optWrap = document.getElementById('q-options');
+  optWrap.innerHTML = '';
+  item.o.forEach((optText, i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'option' + (state.answers[idx]===i ? ' selected' : '');
+    btn.innerHTML = `<span class="badge">${LETTERS[i]}</span><span>${optText}</span>`;
+    btn.addEventListener('click', ()=>{
+      state.answers[idx] = i;
+      renderQuestion();
+    });
+    optWrap.appendChild(btn);
+  });
+
+  document.getElementById('btn-prev').style.visibility = idx===0 ? 'hidden' : 'visible';
+  const nextBtn = document.getElementById('btn-next');
+  nextBtn.disabled = state.answers[idx]===null;
+  nextBtn.textContent = idx===QUESTIONS.length-1 ? 'Показать результат →' : 'Далее →';
+}
+
+function showResults(){
+  screenQuiz.classList.add('hidden');
+  screenResult.classList.remove('hidden');
+
+  let correct = 0;
+  const wrongItems = [];
+  const bySection = {};
+
+  QUESTIONS.forEach((item, i)=>{
+    if(!bySection[item.s]) bySection[item.s] = {correct:0, total:0};
+    bySection[item.s].total++;
+    const isCorrect = state.answers[i]===item.c;
+    if(isCorrect){ correct++; bySection[item.s].correct++; }
+    else { wrongItems.push({item, chosen:state.answers[i]}); }
+  });
+
+  const total = QUESTIONS.length;
+  const wrong = total - correct;
+  const pct = Math.round(correct/total*100);
+
+  document.getElementById('result-pct').textContent = pct+'%';
+  document.getElementById('result-of').textContent = `${correct}/${total}`;
+  document.getElementById('kpi-correct').textContent = correct;
+  document.getElementById('kpi-wrong').textContent = wrong;
+  document.getElementById('kpi-total').textContent = total;
+
+  const circumference = 2*Math.PI*54;
+  const fillLen = circumference*(pct/100);
+  const ring = document.getElementById('ring-fill');
+  ring.setAttribute('stroke-dasharray', `${fillLen} ${circumference}`);
+  ring.style.stroke = pct>=80 ? 'var(--green)' : (pct>=50 ? 'var(--amber)' : 'var(--red)');
+
+  let title, sub;
+  if(pct>=90){ title='Отличный результат'; sub='Материал усвоен уверенно — можно двигаться дальше.'; }
+  else if(pct>=70){ title='Хороший результат'; sub='Основное понятно, но стоит закрепить пару тем.'; }
+  else if(pct>=50){ title='Средний результат'; sub='Есть пробелы — рекомендуем перечитать отмеченные разделы.'; }
+  else { title='Нужно повторение'; sub='Стоит вернуться к инструкции перед следующим тестом.'; }
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-sub').textContent = sub;
+
+  const barsBody = document.getElementById('section-bars-body');
+  barsBody.innerHTML = '';
+  Object.keys(bySection).forEach(sec=>{
+    const d = bySection[sec];
+    const p = Math.round(d.correct/d.total*100);
+    const row = document.createElement('div');
+    row.className = 'sbar-row';
+    row.innerHTML = `
+      <div class="sbar-top"><span class="name">${sec}</span><span class="frac">${d.correct}/${d.total}</span></div>
+      <div class="sbar-track"><div class="sbar-fill" style="width:${p}%; background:${p>=80?'var(--green)':(p>=50?'var(--amber)':'var(--red)')}"></div></div>
+    `;
+    barsBody.appendChild(row);
+  });
+
+  const reviewBody = document.getElementById('review-body');
+  reviewBody.innerHTML = '';
+  if(wrongItems.length===0){
+    reviewBody.innerHTML = '<div class="review-empty">Все ответы верны — ошибок нет 🎉</div>';
+  } else {
+    wrongItems.forEach(({item, chosen})=>{
+      const div = document.createElement('div');
+      div.className = 'rev-item';
+      const chosenText = chosen===null ? '— нет ответа —' : `${LETTERS[chosen]}) ${item.o[chosen]}`;
+      div.innerHTML = `
+        <p class="rev-q">${item.q}</p>
+        <div class="rev-line"><span class="tag wrong">Ответ</span><span>${chosenText}</span></div>
+        <div class="rev-line"><span class="tag right">Верно</span><span>${LETTERS[item.c]}) ${item.o[item.c]}</span></div>
+      `;
+      reviewBody.appendChild(div);
+    });
+  }
+}
+</script>
+</body>
+</html>
