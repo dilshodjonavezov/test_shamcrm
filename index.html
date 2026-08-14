@@ -234,10 +234,61 @@
   }
 
   .hidden{ display:none !important; }
+
+  /* Test choice overlay */
+  .overlay{
+    position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+    background:rgba(16,13,34,0.55); z-index:1200; padding:24px;
+  }
+  .choice-card{
+    background:transparent; border-radius:14px; padding:0; max-width:820px; width:100%;
+    display:grid; grid-template-columns:1fr 1fr; gap:20px;
+  }
+  .test-card{
+    background:linear-gradient(180deg, #FFFFFF 0%, #FBFAFF 100%);
+    border-radius:14px; padding:22px; display:flex; flex-direction:column; align-items:center; gap:14px;
+    box-shadow: 0 8px 30px rgba(30,27,51,0.12); border:1px solid rgba(66,59,110,0.06);
+  }
+  .test-card h4{ margin:0; font-family:'Space Grotesk', sans-serif; font-size:18px; }
+  .test-card p{ margin:0; color:var(--ink-soft); font-size:13.5px; text-align:center; }
+  .test-legend{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--indigo); text-transform:uppercase; letter-spacing:.06em; }
+  .test-actions{ display:flex; gap:10px; align-items:center; margin-top:6px; }
+  .choice-btn{ padding:10px 16px; border-radius:12px; font-weight:600; cursor:pointer; border:1.5px solid var(--line); background:#fff; }
+  .choice-btn.primary{ background:var(--indigo); color:#fff; border-color:var(--indigo); box-shadow:0 6px 18px rgba(59,47,166,0.12); }
+  .choice-btn.ghost{ background:transparent; border:1.2px solid var(--line); color:var(--indigo); }
+  .test-card:hover{ transform:translateY(-6px); transition:transform .18s ease; }
+  .overlay-close{ position:absolute; right:18px; top:18px; width:42px; height:42px; border-radius:10px; background:rgba(255,255,255,0.7); display:flex; align-items:center; justify-content:center; cursor:pointer; border:1px solid rgba(0,0,0,0.04); }
+  .overlay-close svg{ width:16px; height:16px; color:var(--ink-soft); }
 </style>
 </head>
 <body>
 <div class="app">
+
+  <!-- TEST CHOICE OVERLAY -->
+  <div class="overlay" id="test-choice" role="dialog" aria-modal="true">
+    <div class="overlay-close" id="overlay-close" title="Закрыть">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="choice-card">
+      <div class="test-card" id="card-test1">
+        <div class="test-legend">Тест 1</div>
+        <h4>Общий тест — shamCRM</h4>
+        <p>Все разделы: Настройки, Дашборд, CRM и Задачи. 65 вопросов.</p>
+        <div class="test-actions">
+          <button class="choice-btn primary" id="btn-test1">Начать</button>
+        </div>
+      </div>
+
+      <div class="test-card" id="card-test2">
+        <div class="test-legend">Тест 2</div>
+        <h4>Интеграции</h4>
+        <p>Вопросы про интеграции (Instagram, телефония, API и т.д.).</p>
+        <div class="test-actions">
+          <button class="choice-btn ghost" id="btn-test2">Начать</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="brand">
     <div class="brand-mark">
@@ -338,6 +389,19 @@
 </div>
 
 <script>
+// Test choice handlers: Test 1 = stay on this page; Test 2 = navigate to quiz file
+document.addEventListener('DOMContentLoaded', ()=>{
+  const overlay = document.getElementById('test-choice');
+  const btn1 = document.getElementById('btn-test1');
+  const btn2 = document.getElementById('btn-test2');
+  const closeBtn = document.getElementById('overlay-close');
+  if(!overlay) return;
+  btn1?.addEventListener('click', ()=>{ overlay.classList.add('hidden'); });
+  btn2?.addEventListener('click', ()=>{ window.location.href = 'quiz_shamcrm_integrations.html'; });
+  closeBtn?.addEventListener('click', ()=>{ overlay.classList.add('hidden'); });
+  // allow Esc to close
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') overlay.classList.add('hidden'); });
+});
 const LETTERS = ['a','b','c','d'];
 
 const QUESTIONS = [

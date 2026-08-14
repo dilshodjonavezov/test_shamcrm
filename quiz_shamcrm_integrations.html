@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест 2 · Интеграции shamCRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F5F2FB;
+    --card: #FFFFFF;
+    --ink: #1E1B33;
+    --ink-soft: #6B6580;
+    --indigo: #3B2FA6;
+    --indigo-deep: #2A2178;
+    --green: #12B981;
+    --red: #DC5B4B;
+    --line: #E4DEF4;
+    --amber: #E8A33D;
+    --radius: 18px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1100px 500px at 85% -10%, #E9E2FA 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, #DFF6EC 0%, transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:40px 16px 80px;
+  }
+  .app{ width:100%; max-width:720px; }
+
+  .brand{
+    display:flex; align-items:center; gap:12px; margin-bottom:28px;
+  }
+  .brand-mark{
+    width:38px;height:38px;flex:none;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .brand-mark svg{width:100%;height:100%;}
+  .brand-text h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:19px; font-weight:700; margin:0; color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  .brand-text p{
+    margin:2px 0 0; font-size:12.5px; color:var(--green); font-weight:600;
+  }
+
+  /* ---------- START SCREEN ---------- */
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    box-shadow: 0 1px 2px rgba(30,27,51,0.04), 0 12px 32px -18px rgba(42,33,120,0.25);
+    padding:36px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--indigo); font-weight:600; margin:0 0 10px;
+  }
+  .start-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:28px; font-weight:700; line-height:1.2; margin:0 0 12px;
+    letter-spacing:-0.01em;
+  }
+  .start-desc{
+    color:var(--ink-soft); font-size:15px; line-height:1.6; margin:0 0 28px;
+    max-width:52ch;
+  }
+  .scope-list{
+    display:grid; grid-template-columns: repeat(2,1fr); gap:10px;
+    margin:0 0 28px; padding:0; list-style:none;
+  }
+  .scope-list li{
+    background:#F8F6FD; border:1px solid var(--line); border-radius:12px;
+    padding:12px 14px; font-size:13.5px; color:var(--ink);
+    display:flex; align-items:center; gap:9px;
+  }
+  .scope-list .dot{width:7px;height:7px;border-radius:50%;background:var(--indigo);flex:none;}
+  .meta-row{
+    display:flex; gap:22px; margin-bottom:30px; flex-wrap:wrap;
+  }
+  .meta-item .num{
+    font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:22px; color:var(--indigo-deep);
+  }
+  .meta-item .lbl{ font-size:12px; color:var(--ink-soft); margin-top:2px; }
+
+  button{ font-family:inherit; cursor:pointer; border:none; }
+  .btn-primary{
+    background:var(--indigo); color:#fff; font-weight:600; font-size:15px;
+    padding:14px 26px; border-radius:12px;
+    transition: transform .15s ease, background .15s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary:hover{ background:var(--indigo-deep); transform:translateY(-1px); }
+  .btn-primary:active{ transform:translateY(0); }
+  .btn-primary:focus-visible{ outline:3px solid #C9BFF2; outline-offset:2px; }
+
+  .btn-ghost{
+    background:transparent; color:var(--indigo); font-weight:600; font-size:14.5px;
+    padding:12px 18px; border-radius:12px; border:1.5px solid var(--line);
+  }
+  .btn-ghost:hover{ border-color:var(--indigo); }
+  .btn-ghost:focus-visible{ outline:3px solid #C9BFF2; outline-offset:2px; }
+
+  /* ---------- QUIZ SCREEN ---------- */
+  .progress-wrap{ margin-bottom:22px; }
+  .progress-top{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:9px;
+  }
+  .progress-count{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:600; color:var(--indigo-deep);
+  }
+  .progress-section{
+    font-size:12.5px; color:var(--ink-soft);
+  }
+  .progress-track{
+    height:6px; background:var(--line); border-radius:99px; overflow:hidden;
+  }
+  .progress-fill{
+    height:100%; background:linear-gradient(90deg, var(--indigo), var(--green));
+    border-radius:99px; transition: width .3s ease;
+  }
+
+  .q-text{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:19px; font-weight:600; line-height:1.45; margin:0 0 26px;
+    letter-spacing:-0.005em;
+  }
+  .options{ display:flex; flex-direction:column; gap:10px; margin-bottom:30px; }
+  .option{
+    display:flex; align-items:flex-start; gap:13px;
+    padding:14px 16px; border-radius:13px; border:1.5px solid var(--line);
+    background:#FBFAFE; text-align:left; font-size:14.5px; color:var(--ink);
+    line-height:1.5;
+    transition: border-color .12s ease, background .12s ease;
+  }
+  .option:hover{ border-color:#B9ADE6; background:#F5F1FD; }
+  .option:focus-visible{ outline:3px solid #C9BFF2; outline-offset:1px; }
+  .option.selected{ border-color:var(--indigo); background:#EFEAFC; }
+  .option .badge{
+    flex:none; width:26px; height:26px; border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:12.5px;
+    background:#fff; border:1.5px solid var(--line); color:var(--ink-soft);
+  }
+  .option.selected .badge{ background:var(--indigo); border-color:var(--indigo); color:#fff; }
+
+  .nav-row{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .nav-right{ display:flex; gap:10px; }
+  .btn-primary:disabled{ background:#C9C2E8; cursor:not-allowed; }
+  .btn-primary:disabled:hover{ transform:none; }
+
+  /* ---------- RESULTS SCREEN ---------- */
+  .result-head{ display:flex; gap:26px; align-items:center; margin-bottom:8px; flex-wrap:wrap; }
+  .ring-wrap{ position:relative; width:128px; height:128px; flex:none; }
+  .ring-wrap svg{ width:100%; height:100%; transform:rotate(-90deg); }
+  .ring-track{ fill:none; stroke:var(--line); stroke-width:10; }
+  .ring-fill{ fill:none; stroke:var(--indigo); stroke-width:10; stroke-linecap:round; transition: stroke-dasharray .8s ease; }
+  .ring-label{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .ring-label .pct{ font-family:'Space Grotesk', sans-serif; font-size:28px; font-weight:700; }
+  .ring-label .of{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-soft); }
+
+  .result-title{ font-family:'Space Grotesk', sans-serif; font-size:23px; font-weight:700; margin:0 0 6px; }
+  .result-sub{ color:var(--ink-soft); font-size:14px; margin:0; }
+
+  .kpi-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:28px 0; }
+  .kpi{
+    border:1px solid var(--line); border-radius:13px; padding:14px 16px; background:#FBFAFE;
+  }
+  .kpi .n{ font-family:'IBM Plex Mono', monospace; font-size:22px; font-weight:600; }
+  .kpi .l{ font-size:12px; color:var(--ink-soft); margin-top:3px; }
+  .kpi.ok .n{ color:var(--green); }
+  .kpi.bad .n{ color:var(--red); }
+
+  .section-bars{ margin:26px 0 30px; }
+  .section-bars h3{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--ink-soft); font-weight:600; margin:0 0 12px;
+  }
+  .sbar-row{ margin-bottom:12px; }
+  .sbar-top{ display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px; }
+  .sbar-top .name{ color:var(--ink); }
+  .sbar-top .frac{ font-family:'IBM Plex Mono', monospace; color:var(--ink-soft); }
+  .sbar-track{ height:8px; border-radius:99px; background:var(--line); overflow:hidden; }
+  .sbar-fill{ height:100%; border-radius:99px; background:var(--indigo); }
+
+  .review{ margin-top:8px; }
+  .review h3{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--ink-soft); font-weight:600; margin:0 0 14px;
+  }
+  .review-empty{
+    border:1.5px dashed var(--line); border-radius:13px; padding:20px; text-align:center;
+    color:var(--green); font-size:14.5px; font-weight:600; background:#F1FBF6;
+  }
+  .rev-item{
+    border:1px solid var(--line); border-radius:13px; padding:16px 18px; margin-bottom:12px; background:#FDFCFE;
+  }
+  .rev-q{ font-size:14.5px; font-weight:600; margin:0 0 10px; line-height:1.5; }
+  .rev-line{ font-size:13.5px; line-height:1.6; display:flex; gap:8px; }
+  .rev-line .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:600; flex:none;
+    padding:1px 7px; border-radius:6px; margin-top:2px;
+  }
+  .tag.wrong{ background:#FBE7E3; color:var(--red); }
+  .tag.right{ background:#DEF7EA; color:#0B8F5C; }
+
+  footer{ text-align:center; margin-top:26px; font-size:12px; color:var(--ink-soft); }
+
+  @media (max-width:520px){
+    body{ padding:24px 12px 60px; }
+    .card{ padding:24px 20px; }
+    .start-title{ font-size:23px; }
+    .scope-list{ grid-template-columns:1fr; }
+    .kpi-row{ grid-template-columns:1fr 1fr; }
+    .result-head{ gap:16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; }
+  }
+
+  .hidden{ display:none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="brand">
+    <div class="brand-mark">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 8c2 4-3 6-1 10s7 1 8 5-4 5-2 9 8 2 9-2" stroke="#3B2FA6" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1>Тест 2 · Интеграции shamCRM</h1>
+      <p>Обучение сотрудников · Модуль «Интеграции»</p>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div class="card" id="screen-start">
+    <p class="eyebrow">Проверка знаний · Инструкция интеграций shamCRM</p>
+    <h2 class="start-title">Тест 2: насколько хорошо вы знаете интеграции shamCRM?</h2>
+    <p class="start-desc">55 вопросов по подключению Telegram, Instagram, Facebook Messenger, WhatsApp (WABA и Green API), Email, SMS-провайдеров, колл-центра и Google Sheets. В конце — разбор ошибок по темам.</p>
+
+    <ul class="scope-list">
+      <li><span class="dot"></span>Telegram: аккаунт, бот, Mini App</li>
+      <li><span class="dot"></span>Instagram и Facebook Messenger</li>
+      <li><span class="dot"></span>WhatsApp WABA и Green API</li>
+      <li><span class="dot"></span>Почта, SMS, колл-центр, Google Sheets</li>
+    </ul>
+
+    <div class="meta-row">
+      <div class="meta-item"><div class="num">55</div><div class="lbl">вопросов</div></div>
+      <div class="meta-item"><div class="num">~18</div><div class="lbl">минут</div></div>
+      <div class="meta-item"><div class="num">4</div><div class="lbl">варианта на вопрос</div></div>
+    </div>
+
+    <button class="btn-primary" id="btn-start">Начать тест →</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="card hidden" id="screen-quiz">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="progress-count" id="progress-count">Вопрос 1 / 55</span>
+        <span class="progress-section" id="progress-section">Telegram аккаунт</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:1.5%"></div></div>
+    </div>
+
+    <h2 class="q-text" id="q-text"></h2>
+    <div class="options" id="q-options"></div>
+
+    <div class="nav-row">
+      <button class="btn-ghost" id="btn-prev">← Назад</button>
+      <div class="nav-right">
+        <button class="btn-primary" id="btn-next" disabled>Далее →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div class="card hidden" id="screen-result">
+    <div class="result-head">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 128 128">
+          <circle class="ring-track" cx="64" cy="64" r="54"></circle>
+          <circle class="ring-fill" id="ring-fill" cx="64" cy="64" r="54" stroke-dasharray="0 339"></circle>
+        </svg>
+        <div class="ring-label">
+          <div class="pct" id="result-pct">0%</div>
+          <div class="of" id="result-of">0/55</div>
+        </div>
+      </div>
+      <div>
+        <h2 class="result-title" id="result-title">Результат теста</h2>
+        <p class="result-sub" id="result-sub"></p>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi ok"><div class="n" id="kpi-correct">0</div><div class="l">верно</div></div>
+      <div class="kpi bad"><div class="n" id="kpi-wrong">0</div><div class="l">неверно</div></div>
+      <div class="kpi"><div class="n" id="kpi-total">55</div><div class="l">всего вопросов</div></div>
+    </div>
+
+    <div class="section-bars">
+      <h3>По разделам</h3>
+      <div id="section-bars-body"></div>
+    </div>
+
+    <div class="review">
+      <h3>Разбор ошибок</h3>
+      <div id="review-body"></div>
+    </div>
+
+    <div class="nav-row" style="margin-top:26px;">
+      <button class="btn-ghost" id="btn-retake">↺ Пройти заново</button>
+    </div>
+  </div>
+
+  <footer>shamCRM · «Инструкция интеграций shamCRM», стр. 3–62</footer>
+</div>
+
+<script>
+const LETTERS = ['a','b','c','d'];
+
+const QUESTIONS = [
+// ===== Раздел: Telegram аккаунт (стр. 3-7) =====
+{s:"Telegram аккаунт", q:"Где в системе находится раздел для подключения каналов связи?", o:["Справочник → Источники", "Настройки → Общее", "Организация → Структура организации", "Настройки → Интеграции"], c:3},
+{s:"Telegram аккаунт", q:"Какие данные запрашивает форма подключения Телеграм аккаунта, помимо номера телефона?", o:["client_id и client_secret", "Логин и пароль от аккаунта Telegram", "api_id и api_hash", "Токен бота и chat_id"], c:2},
+{s:"Telegram аккаунт", q:"На каком сайте создаётся приложение для получения api_id и api_hash?", o:["core.telegram.org", "telegram.org/apps", "web.telegram.org", "my.telegram.org"], c:3},
+{s:"Telegram аккаунт", q:"Каким способом приходит код подтверждения при входе на my.telegram.org?", o:["SMS-сообщением на указанный номер", "Push-уведомлением от shamCRM", "Сообщением в приложении Telegram, не SMS-сообщением", "Письмом на электронную почту"], c:2},
+{s:"Telegram аккаунт", q:"Почему нельзя пересылать код подтверждения третьим лицам?", o:["Он действует только 5 секунд", "Он используется только для входа на сайт компании", "Пересылка автоматически блокирует номер оператором связи", "С его помощью можно удалить аккаунт Telegram"], c:3},
+{s:"Telegram аккаунт", q:"В каком разделе интерфейса my.telegram.org находятся api_id и api_hash после авторизации?", o:["Developer settings", "API access panel", "Apps management", "API development tools"], c:3},
+{s:"Telegram аккаунт", q:"Сколько api_id разрешено зарегистрировать на один номер телефона?", o:["Три", "Два — основной и резервный", "Только один", "Ограничения нет"], c:2},
+{s:"Telegram аккаунт", q:"Что рекомендуется сделать, если новые сообщения в Telegram не появляются в shamCRM?", o:["Сменить номер телефона на другой оператор", "Создать новый api_hash без переподключения", "Удалить неудавшуюся интеграцию и подключить её заново по инструкции", "Подождать без изменений около недели"], c:2},
+
+// ===== Раздел: Telegram Bot (стр. 8-14) =====
+{s:"Telegram Bot", q:"Какое значение нужно ввести в единственное поле формы настройки Telegram Bot (кроме воронки продаж)?", o:["Token бота", "Chat ID бота", "api_id бота", "Webhook URL бота"], c:0},
+{s:"Telegram Bot", q:"У какого официального Telegram-аккаунта создаётся новый бот?", o:["@API_Support", "@TelegramDev", "@BotFather", "@Bot_Manager"], c:2},
+{s:"Telegram Bot", q:"Какая команда отправляется BotFather для создания нового бота?", o:["/addbot", "/createbot", "/registerbot", "/newbot"], c:3},
+{s:"Telegram Bot", q:"Каким требованиям должно соответствовать имя пользователя (username) нового бота?", o:["Заканчиваться на «bot», длина 3–64 символа, разрешена кириллица", "Начинаться с «bot_», длина 5–32 символа, разрешены любые символы", "Заканчиваться на «tg», длина 3–20 символов, разрешены пробелы", "Заканчиваться на «bot», длина 5–32 символа, только латиница/цифры/подчёркивание"], c:3},
+{s:"Telegram Bot", q:"Что происходит, если сотрудник нажал «Старт» в боте и его Telegram ID привязан к учётной записи в shamCRM?", o:["Его учётная запись переводится в статус «Оператор»", "Ему открывается доступ к настройкам CRM", "Он начинает получать уведомления о задачах и изменении их статусов", "Он автоматически назначается ответственным по всем сделкам"], c:2},
+{s:"Telegram Bot", q:"Что происходит с пользователем, который написал боту компании и нажал «Старт»?", o:["Создаётся новая сделка со статусом «Успешная»", "Ничего не происходит, пока менеджер вручную не создаст карточку", "Пользователь добавляется в список сотрудников как наблюдатель", "В shamCRM автоматически создаётся карточка лида"], c:3},
+
+// ===== Раздел: Telegram-бот Mini APP (стр. 15-16) =====
+{s:"Telegram Mini App", q:"Какой дополнительный параметр нужно выбрать при подключении Telegram-бота для интернет-магазина (Mini App), в отличие от обычного бота?", o:["Тип магазина — B2B или B2C", "Тип оплаты — наличная или безналичная", "Валюту магазина", "Способ доставки — курьер или самовывоз"], c:0},
+{s:"Telegram Mini App", q:"В каком случае выбирается тип подключения B2B?", o:["Когда каталог товаров скрыт от всех клиентов", "Когда в организации предусмотрено несколько типов цен на один товар", "Когда магазин работает только с физическими лицами", "Когда все клиенты видят одинаковые цены на товары"], c:1},
+{s:"Telegram Mini App", q:"В каком случае выбирается тип подключения B2C?", o:["Когда цены зависят от объёма закупки клиента", "Когда используется несколько воронок продаж одновременно", "Когда требуется отдельная авторизация для каждого товара", "Когда для всех клиентов действует единая цена"], c:3},
+{s:"Telegram Mini App", q:"Что именно менеджер сообщает клиенту после назначения ему типа цен в режиме B2B?", o:["Ссылку на прайс-лист в PDF", "Номер сделки", "Код верификации из карточки клиента", "Логин и пароль от Mini App"], c:2},
+{s:"Telegram Mini App", q:"Требуется ли клиенту дополнительная авторизация для доступа к каталогу в режиме B2C?", o:["Да, требуется подтверждение по SMS", "Да, но только при первой покупке", "Да, требуется код верификации от менеджера", "Нет, каталог доступен сразу после запуска бота"], c:3},
+
+// ===== Раздел: Интернет-магазин (стр. 17) =====
+{s:"Интернет-магазин", q:"Что обязательно нужно для публикации интернет-магазина, помимо включения услуги в тариф?", o:["Доменное имя", "Отдельная воронка продаж", "Подключённый колл-центр", "Настроенный автоответчик"], c:0},
+{s:"Интернет-магазин", q:"Если у клиента нет собственного домена и адрес CRM — company.shamcrm.com, каким будет адрес интернет-магазина от shamCRM?", o:["company-site.shamcrm.com", "shamcrm.com/company-site", "company.shamcrm.com/site", "site-company.shamcrm.com"], c:0},
+
+// ===== Раздел: Instagram (стр. 18-21) =====
+{s:"Instagram", q:"Какой тип Instagram-аккаунта обязателен для интеграции с shamCRM?", o:["Профессиональный аккаунт (бизнес или автора)", "Аккаунт, привязанный к номеру телефона", "Любой аккаунт старше 6 месяцев", "Личный аккаунт с включённой двухфакторной аутентификацией"], c:0},
+{s:"Instagram", q:"Как политика Meta относится к подключению личных (не бизнес) аккаунтов Instagram?", o:["Поддерживается, но с ограничением на 10 сообщений в день", "Поддерживается без ограничений", "Поддерживается только для аккаунтов старше года", "Такое подключение не поддерживается"], c:3},
+{s:"Instagram", q:"Что именно нужно ввести на шаге «Указание ссылки CRM-сайта»?", o:["Ссылку на форму обратной связи", "Ссылку на интернет-магазин", "Ссылку вашего CRM-сайта (например, https://yourcompany.shamcrm.com)", "Ссылку на страницу Instagram"], c:2},
+
+// ===== Раздел: Facebook Messenger (стр. 22-28) =====
+{s:"Facebook Messenger", q:"Что должно быть связано между собой для подключения Facebook Messenger к shamCRM?", o:["Только страница Facebook и Instagram-аккаунт", "Бизнес-портфолио, аккаунт Facebook и страница Facebook", "Только личный аккаунт Facebook и номер телефона", "Аккаунт WhatsApp и страница Facebook"], c:1},
+{s:"Facebook Messenger", q:"Какой пункт нужно выбрать при выборе Страниц, к которым получит доступ приложение Shamcrm?", o:["Разрешить для всех текущих и будущих Страниц", "Предоставить доступ только к рекламному кабинету", "Разрешить только для текущих Страниц", "Отклонить запрос доступа"], c:2},
+{s:"Facebook Messenger", q:"Что рекомендуется сделать, если после всех шагов сообщения страницы Facebook всё равно не отображаются в CRM?", o:["Обратиться исключительно в поддержку Instagram", "Сменить номер телефона, привязанный к странице", "Удалить страницу Facebook и создать новую", "Проверить каждый этап настройки и права доступа, при необходимости создать нового пользователя с полным доступом в Business Portfolio"], c:3},
+
+// ===== Раздел: WhatsApp WABA (стр. 29-43) =====
+{s:"WhatsApp WABA", q:"Какое условие должно выполняться для номера телефона перед подключением к WhatsApp WABA?", o:["На номере должен быть установлен WhatsApp Business", "Номер должен принадлежать физическому, а не юридическому лицу", "На номере не должно быть аккаунта WhatsApp — его нужно предварительно удалить", "Номер должен быть зарегистрирован в Green API"], c:2},
+{s:"WhatsApp WABA", q:"Где создаётся бизнес-портфолио, необходимое для интеграции WhatsApp WABA?", o:["В Google Business Profile", "В личном кабинете WhatsApp Web", "В Meta Business Manager (business.facebook.com)", "На сайте green-api.com"], c:2},
+{s:"WhatsApp WABA", q:"Как должны соотноситься название страницы Facebook и юридическое название компании в бизнес-портфолио?", o:["Полностью совпадать", "Могут отличаться, если оба зарегистрированы на одно лицо", "Название страницы должно быть короче на один символ", "Совпадение не требуется"], c:0},
+{s:"WhatsApp WABA", q:"Кому должен принадлежать номер мобильного телефона, указанный в информации о компании при верификации?", o:["Оператору мобильной связи", "Юрлицу, которое верифицируется в Бизнес Менеджере", "Разработчику приложения Meta", "Любому сотруднику компании"], c:1},
+{s:"WhatsApp WABA", q:"Какое минимальное количество администраторов с включённой двухфакторной аутентификацией нужно для успешной верификации?", o:["Двое", "Количество администраторов не влияет на верификацию", "Трое", "Один"], c:0},
+{s:"WhatsApp WABA", q:"Сколько времени обычно занимает проверка бизнес-портфолио Meta?", o:["До 7 дней", "До 24 часов", "До 1 месяца", "Проверка происходит мгновенно после отправки"], c:0},
+{s:"WhatsApp WABA", q:"Каким требованиям должны соответствовать документы, загружаемые для подтверждения компании?", o:["Достаточно скан-копии на любом языке без заверения", "Заверение требуется только для устава компании", "Заверены нотариусом, с подписью и печатью, на латинском языке", "Документы принимаются только в бумажном виде почтой"], c:2},
+{s:"WhatsApp WABA", q:"Что происходит с официальным приложением WhatsApp на номере после подключения WhatsApp WABA к shamCRM?", o:["Оно продолжает работать без изменений", "Доступны только текстовые сообщения без звонков в приложении, но само приложение работает", "Оно становится недоступным на этом номере, включая аудио- и видеозвонки", "Приложение работает, но только для исходящих сообщений"], c:2},
+{s:"WhatsApp WABA", q:"Какую интеграцию рекомендуется выбрать, если нужно одновременно пользоваться WhatsApp в CRM и в официальном приложении на телефоне?", o:["WhatsApp WABA", "Facebook Messenger", "Telegram Bot", "WhatsApp Green API"], c:3},
+
+// ===== Раздел: WhatsApp Green API (стр. 44-48) =====
+{s:"WhatsApp Green API", q:"На каком сайте регистрируется аккаунт для интеграции Green API?", o:["business.facebook.com", "green-api.com", "my.telegram.org", "osonsms.com"], c:1},
+{s:"WhatsApp Green API", q:"Сколько чатов доступно бесплатно на тарифе Developer в Green API?", o:["Три", "Пять", "Один", "Безлимитное количество"], c:0},
+{s:"WhatsApp Green API", q:"Какой именно телефон обязан сканировать QR-код при создании Instance в Green API?", o:["Телефон администратора компании, независимо от номера", "Тот телефон, номер которого подключается к CRM", "Телефон, указанный при регистрации в Green API", "Любой телефон с установленным WhatsApp"], c:1},
+{s:"WhatsApp Green API", q:"Какой набор данных Green API предоставляет для подключения к shamCRM?", o:["api_id и api_hash", "Только QR-код без дополнительных данных", "Логин и пароль от WhatsApp Web", "apiUrl, mediaUrl, idInstance и apiTokenInstance"], c:3},
+
+// ===== Раздел: Telegram аккаунт Green API (стр. 49-50) =====
+{s:"Telegram Green API", q:"Какой набор данных нужно ввести при подключении Telegram Green API в shamCRM?", o:["Только QR-код", "Только токен Green API без остальных полей", "Номер телефона, URL приложения, URL для медиа, Внешний ID и Токен", "api_id и api_hash, как для обычного Telegram аккаунта"], c:2},
+
+// ===== Раздел: Эл. почта (стр. 51) =====
+{s:"Эл. почта", q:"Что нужно включить в Gmail перед подключением почты к shamCRM?", o:["Фильтр нежелательной почты", "Автоматическую пересылку писем", "Двухфакторную аутентификацию (2FA)", "IMAP-доступ через сторонние клиенты"], c:2},
+{s:"Эл. почта", q:"Что нужно сгенерировать в Gmail вместо использования обычного пароля от аккаунта?", o:["Сертификат безопасности", "Дополнительный резервный пароль", "API-ключ разработчика", "Код приложения"], c:3},
+{s:"Эл. почта", q:"В какое поле формы настройки почты в shamCRM вставляется сгенерированный код приложения?", o:["Воронка продаж", "Пароль (код приложения)", "Токен API", "Почтовый ник"], c:1},
+
+// ===== Раздел: SMS-рассылка (стр. 52-56) =====
+{s:"SMS-рассылка", q:"Какой набор данных нужно получить у техподдержки «Oson SMS» для настройки интеграции?", o:["Только логин и пароль от личного кабинета", "Oson Sms login, hash, sender и server", "Только API-ключ без остальных параметров", "Только номер телефона отправителя"], c:1},
+{s:"SMS-рассылка", q:"Что может запросить техподдержка «Oson SMS» перед предоставлением данных для интеграции?", o:["Скриншот настроек CRM", "Документы для составления договора", "Копию переписки с клиентами", "Оплату годовой подписки вперёд"], c:1},
+{s:"SMS-рассылка", q:"Для какой страны предназначена интеграция с сервисом Eskiz?", o:["Кыргызстан", "Таджикистан", "Казахстан", "Узбекистан"], c:3},
+{s:"SMS-рассылка", q:"Что именно нужно указать при подключении Eskiz в shamCRM, помимо выбора страны?", o:["Только номер телефона отправителя", "Только токен API без email и пароля", "Email и пароль, указанные при регистрации, и воронку продаж", "QR-код для сканирования"], c:2},
+
+// ===== Раздел: Колл-центр (стр. 57) =====
+{s:"Колл-центр", q:"Что необходимо подготовить заранее для работы модуля «Колл-центр»?", o:["Отдельный аккаунт Green API", "SIP-номера и сервер с установленной Asterisk", "Только обычные сим-карты оператора связи", "Только доменное имя для номеров"], c:1},
+{s:"Колл-центр", q:"Что становится доступно менеджерам после успешного подключения телефонии?", o:["Только просмотр статистики звонков без возможности звонить", "Только отправка SMS клиентам", "Только видеозвонки без аудиосвязи", "Приём и совершение звонков, запись разговоров, история звонков в карточках клиентов"], c:3},
+
+// ===== Раздел: Google Sheets (стр. 58-62) =====
+{s:"Google Sheets", q:"Какой набор полей обязателен на вкладке «Основное» при настройке интеграции с Google Sheets?", o:["Только источник и менеджеры", "Только ссылка на таблицу и менеджеры", "Только название интеграции и статус лида", "Название интеграции, ссылка, воронка продаж, статус для новых лидов и источник"], c:3},
+{s:"Google Sheets", q:"Какое требование предъявляется к названию столбца на вкладке «Соответствие полей»?", o:["Может отличаться регистром, но не составом букв", "Название столбца не имеет значения, важен только его порядок", "Достаточно указать порядковый номер столбца", "Должно полностью совпадать с названием в Google Sheets, включая пробелы и регистр"], c:3},
+{s:"Google Sheets", q:"В какое поле карточки клиента попадают данные, заполненные на вкладке «Доп. описание»?", o:["В поле «Описание»", "В комментарии к сделке", "В поле «Источник»", "В пользовательские поля карточки"], c:0},
+{s:"Google Sheets", q:"Для чего именно предназначена вкладка «Кастомные поля»?", o:["Для сохранения данных из Google Sheets в пользовательские поля карточки клиента", "Для добавления новых менеджеров в организацию", "Для изменения воронки продаж у существующих лидов", "Для настройки соответствия статусов сделки"], c:0},
+{s:"Google Sheets", q:"Через какое примерно время после сохранения настроек система импортирует уже существующие записи из Google Sheets?", o:["Только после ручного запуска импорта", "В течение 5–10 минут", "В течение 24 часов", "Мгновенно, без задержки"], c:1},
+];
+
+const state = { current:0, answers:new Array(QUESTIONS.length).fill(null) };
+
+const screenStart = document.getElementById('screen-start');
+const screenQuiz = document.getElementById('screen-quiz');
+const screenResult = document.getElementById('screen-result');
+
+document.getElementById('btn-start').addEventListener('click', ()=>{
+  screenStart.classList.add('hidden');
+  screenQuiz.classList.remove('hidden');
+  renderQuestion();
+});
+
+document.getElementById('btn-prev').addEventListener('click', ()=>{
+  if(state.current>0){ state.current--; renderQuestion(); }
+});
+
+document.getElementById('btn-next').addEventListener('click', ()=>{
+  if(state.current < QUESTIONS.length-1){
+    state.current++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+});
+
+document.getElementById('btn-retake').addEventListener('click', ()=>{
+  state.current = 0;
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  screenResult.classList.add('hidden');
+  screenQuiz.classList.remove('hidden');
+  renderQuestion();
+});
+
+function renderQuestion(){
+  const idx = state.current;
+  const item = QUESTIONS[idx];
+  document.getElementById('progress-count').textContent = `Вопрос ${idx+1} / ${QUESTIONS.length}`;
+  document.getElementById('progress-section').textContent = item.s;
+  document.getElementById('progress-fill').style.width = ((idx+1)/QUESTIONS.length*100)+'%';
+  document.getElementById('q-text').textContent = item.q;
+
+  const optWrap = document.getElementById('q-options');
+  optWrap.innerHTML = '';
+  item.o.forEach((optText, i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'option' + (state.answers[idx]===i ? ' selected' : '');
+    btn.innerHTML = `<span class="badge">${LETTERS[i]}</span><span>${optText}</span>`;
+    btn.addEventListener('click', ()=>{
+      state.answers[idx] = i;
+      renderQuestion();
+    });
+    optWrap.appendChild(btn);
+  });
+
+  document.getElementById('btn-prev').style.visibility = idx===0 ? 'hidden' : 'visible';
+  const nextBtn = document.getElementById('btn-next');
+  nextBtn.disabled = state.answers[idx]===null;
+  nextBtn.textContent = idx===QUESTIONS.length-1 ? 'Показать результат →' : 'Далее →';
+}
+
+function showResults(){
+  screenQuiz.classList.add('hidden');
+  screenResult.classList.remove('hidden');
+
+  let correct = 0;
+  const wrongItems = [];
+  const bySection = {};
+
+  QUESTIONS.forEach((item, i)=>{
+    if(!bySection[item.s]) bySection[item.s] = {correct:0, total:0};
+    bySection[item.s].total++;
+    const isCorrect = state.answers[i]===item.c;
+    if(isCorrect){ correct++; bySection[item.s].correct++; }
+    else { wrongItems.push({item, chosen:state.answers[i]}); }
+  });
+
+  const total = QUESTIONS.length;
+  const wrong = total - correct;
+  const pct = Math.round(correct/total*100);
+
+  document.getElementById('result-pct').textContent = pct+'%';
+  document.getElementById('result-of').textContent = `${correct}/${total}`;
+  document.getElementById('kpi-correct').textContent = correct;
+  document.getElementById('kpi-wrong').textContent = wrong;
+  document.getElementById('kpi-total').textContent = total;
+
+  const circumference = 2*Math.PI*54;
+  const fillLen = circumference*(pct/100);
+  const ring = document.getElementById('ring-fill');
+  ring.setAttribute('stroke-dasharray', `${fillLen} ${circumference}`);
+  ring.style.stroke = pct>=80 ? 'var(--green)' : (pct>=50 ? 'var(--amber)' : 'var(--red)');
+
+  let title, sub;
+  if(pct>=90){ title='Отличный результат'; sub='Материал усвоен уверенно — можно двигаться дальше.'; }
+  else if(pct>=70){ title='Хороший результат'; sub='Основное понятно, но стоит закрепить пару тем.'; }
+  else if(pct>=50){ title='Средний результат'; sub='Есть пробелы — рекомендуем перечитать отмеченные разделы.'; }
+  else { title='Нужно повторение'; sub='Стоит вернуться к инструкции перед следующим тестом.'; }
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-sub').textContent = sub;
+
+  const barsBody = document.getElementById('section-bars-body');
+  barsBody.innerHTML = '';
+  Object.keys(bySection).forEach(sec=>{
+    const d = bySection[sec];
+    const p = Math.round(d.correct/d.total*100);
+    const row = document.createElement('div');
+    row.className = 'sbar-row';
+    row.innerHTML = `
+      <div class="sbar-top"><span class="name">${sec}</span><span class="frac">${d.correct}/${d.total}</span></div>
+      <div class="sbar-track"><div class="sbar-fill" style="width:${p}%; background:${p>=80?'var(--green)':(p>=50?'var(--amber)':'var(--red)')}"></div></div>
+    `;
+    barsBody.appendChild(row);
+  });
+
+  const reviewBody = document.getElementById('review-body');
+  reviewBody.innerHTML = '';
+  if(wrongItems.length===0){
+    reviewBody.innerHTML = '<div class="review-empty">Все ответы верны — ошибок нет 🎉</div>';
+  } else {
+    wrongItems.forEach(({item, chosen})=>{
+      const div = document.createElement('div');
+      div.className = 'rev-item';
+      const chosenText = chosen===null ? '— нет ответа —' : `${LETTERS[chosen]}) ${item.o[chosen]}`;
+      div.innerHTML = `
+        <p class="rev-q">${item.q}</p>
+        <div class="rev-line"><span class="tag wrong">Ответ</span><span>${chosenText}</span></div>
+        <div class="rev-line"><span class="tag right">Верно</span><span>${LETTERS[item.c]}) ${item.o[item.c]}</span></div>
+      `;
+      reviewBody.appendChild(div);
+    });
+  }
+}
+</script>
+</body>
+</html>
